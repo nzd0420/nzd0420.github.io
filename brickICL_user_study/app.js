@@ -13,7 +13,7 @@ const TEXT = {
     intro: (n, min, m, parts) => `这份问卷共 ${n} 题，大约需要 ${min} 分钟，${parts.generation ? `分两部分。第一部分 ${parts.completion} 题：` : ''}每一题给你看一个缺了一块的乐高模型、它的标准答案，以及最多 ${m} 个把这一块补上的结果，请你把这些结果从好到差排名。${parts.generation ? `第二部分 ${parts.generation} 题：每一题给你看 ${m} 个从零搭出来的乐高模型，没有标准答案，请你按“像不像一个搭得好的乐高模型”排名。` : ''}`,
     instructions: [
       ['看模型。', '第一行是"输入"（缺了一块的模型）和"标准答案"（蓝色描边的是原本缺的零件）。第二行是几个补全结果，新加的零件用橙色描边，其余零件变淡。拖动旋转，滚轮缩放，右键拖动平移，所有视图会一起转动。'],
-      ['比较。', '重点比较物理上合不合理：新加的零件有没有穿进别的零件（穿模）、有没有悬空没接上、位置和朝向对不对；再对照标准答案，看零件种类和补的地方对不对。和标准答案不完全一样但同样合理的补法，也可以排在前面。'],
+      ['比较。', '重点比较物理上合不合理：新加的零件有没有穿进别的零件（穿模）、有没有悬空没接上、位置和朝向对不对；再对照标准答案，看零件种类和补的地方对不对。有些穿模肉眼不容易看出来，所以每个结果下面写着自动检测到几个零件和别的零件相撞（补全题只数新加的零件），可以参考这个数字。和标准答案不完全一样但同样合理的补法，也可以排在前面。'],
       ['排名。', '先点你认为最好的结果，再点第二好的，依次往下；最后一名会自动填上。点已选的结果可以取消，也可以清空重排，随时能回去修改。请尽量排出先后：即使几个结果都不理想，也请比较哪个穿模更少、更合理。如果只分得出前面一个或几个，排好它们以后点“其余并列”，剩下的就算一样、不分先后。只有实在看不出任何差别时才点“都很差”，请尽量不要选它。结果用字母表示，来源不显示；同一个字母在不同的题里不代表同一个来源。'],
     ],
     privacy: '不收集姓名和联系方式。只有在最后点击“提交”时，才会发送你的排名和每题的查看时间；在此之前进度只保存在这个浏览器里。参与是自愿的，可以随时退出。',
@@ -33,6 +33,7 @@ const TEXT = {
     paneRefSub: k => `缺的是这 ${k} 个零件`,
     candidate: letter => `结果 ${letter}`,
     candidateSub: k => (k ? `新加了 ${k} 个零件` : '没有加上任何零件'),
+    collide: c => (c ? `检测到 ${c} 个零件碰撞` : '没有检测到碰撞'),
     guide: '对照输入和标准答案，比较哪个结果在物理上更合理（有没有穿模、悬空、放错位置），从好到差依次点选，最后一名自动填上。只分得出前几个时点“其余并列”。请尽量排名，实在分不出差别时才选“都很差”。',
     guideGeneration: '这几个模型都是从零搭出来的，彼此无关，也没有标准答案。看它们像不像一个完整、合理、搭得好的乐高模型。重点看物理上合不合理：零件有没有连在一起、有没有穿进彼此（穿模）、有没有悬空，以及整体看不看得出是个东西。从好到差依次点选，最后一名自动填上。只分得出前几个时点“其余并列”。请尽量排名，实在分不出差别时才选“都很差”。',
     partLabel: { completion: '第一部分 · 补全', generation: '第二部分 · 从零生成' },
@@ -75,7 +76,7 @@ const TEXT = {
     intro: (n, min, m, parts) => `This study has ${n} questions and takes about ${min} minutes${parts.generation ? `, in two parts. Part 1, ${parts.completion} questions:` : '.'} Each question shows a LEGO model with a piece missing, its reference answer, and up to ${m} results that fill the piece in. You rank these results from best to worst.${parts.generation ? ` Part 2, ${parts.generation} questions: each question shows ${m} LEGO models built from nothing, with no reference answer. You rank them by how much each looks like a well-built LEGO model.` : ''}`,
     instructions: [
       ['Inspect the models.', 'The first row shows the Input (the model with a piece missing) and the Reference answer (the missing parts outlined in blue). The second row shows the results, with the added parts outlined in orange and the rest faded. Drag to rotate, scroll to zoom, right-drag to pan. All views move together.'],
-      ['Compare.', 'Compare above all how physically plausible each result is: do the added parts pass through other parts, does anything float unattached, are position and orientation right? Then check against the reference whether the right kind of parts were added in the right place. A completion that differs from the reference but is just as sensible can still rank high.'],
+      ['Compare.', 'Compare above all how physically plausible each result is: do the added parts pass through other parts, does anything float unattached, are position and orientation right? Then check against the reference whether the right kind of parts were added in the right place. Some intersections are hard to see, so under each result you will find how many parts an automatic check found colliding with another part (for a completion, only the added parts are counted); use that number as a guide. A completion that differs from the reference but is just as sensible can still rank high.'],
       ['Rank.', 'Click the result you find best first, then the next best, and so on; last place is filled in automatically. Click a chosen result to take it back, or clear the ranking and start over; you can change it at any time. Please rank whenever you can: even when no result is good, compare which one has fewer parts passing through each other and is more plausible. If you can only tell the best one or few apart, rank those and click “Tie the rest”: the others count as equal. Use “All bad” only when you truly see no difference; please avoid it where possible. Results are lettered and their source is not shown; a letter does not stand for the same source across questions.'],
     ],
     privacy: 'No name or contact information is requested. Your rankings and the viewing time per question are sent only when you click Submit at the end; until then progress is kept in this browser only. Participation is voluntary and you may leave at any time.',
@@ -95,6 +96,7 @@ const TEXT = {
     paneRefSub: k => `the ${k} missing part${k === 1 ? '' : 's'}`,
     candidate: letter => `Result ${letter}`,
     candidateSub: k => (k ? `${k} part${k === 1 ? '' : 's'} added` : 'no part was added'),
+    collide: c => (c ? `${c} colliding part${c === 1 ? '' : 's'} detected` : 'no collision detected'),
     guide: 'Against the input and the reference, compare which result is physically more plausible (parts passing through each other, floating, in the wrong place), then click the results from best to worst; last place is filled in automatically. If only the first few can be told apart, click “Tie the rest”. Please rank whenever you can; use “All bad” only when you see no difference at all.',
     guideGeneration: 'These models were each built from nothing. They are unrelated to each other and there is no reference answer. Judge how much each looks like a complete, sensible, well-built LEGO model. Above all, is it physically plausible: are the parts connected, do they pass through each other, does anything float? And can you tell what it is? Click them from best to worst; last place is filled in automatically. If only the first few can be told apart, click “Tie the rest”. Please rank whenever you can; use “All bad” only when you see no difference at all.',
     partLabel: { completion: 'Part 1 · Completion', generation: 'Part 2 · From nothing' },
@@ -237,7 +239,8 @@ function buildCandidates() {            // once: one view and one rank button pe
     const fig = document.createElement('figure');
     fig.dataset.letter = letter;
     const stage = document.createElement('div'); stage.className = 'stage';
-    const cap = document.createElement('figcaption'); cap.append(document.createElement('b'), document.createElement('span'));
+    const cap = document.createElement('figcaption'); const hit = document.createElement('em'); hit.className = 'collide';
+    cap.append(document.createElement('b'), document.createElement('span'), hit);
     const rank = document.createElement('button'); rank.type = 'button'; rank.className = 'rank';
     fig.append(stage, cap, rank);
     return fig;
@@ -265,6 +268,10 @@ function renderQuestion() {
     const cand = loaded ? question.candidates.find(c => c.label === letter) : null;
     if (kind === 'generation') fig.querySelector('figcaption span').textContent = cand ? t('generatedSub')(cand.added.length) : '';
     else sub(fig.querySelector('figcaption span'), '', cand ? t('candidateSub')(cand.added.length) : '');
+    const hit = fig.querySelector('.collide'), c = cand?.collisions;       // parts the automatic check found colliding
+    hit.hidden = !cand || c == null || !cand.added.length;
+    hit.textContent = hit.hidden ? '' : t('collide')(c);
+    hit.classList.toggle('some', c > 0);
     const button = fig.querySelector('.rank');
     button.textContent = place ? t('rankPlace')(place) : tied ? t('rankTied') : t('rankPick')(Math.min(ranking.length + 1, labels.length));
     button.setAttribute('aria-pressed', String(!!place));

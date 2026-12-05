@@ -65,6 +65,9 @@ figure { margin: 0; min-width: 0; }
 .stage .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text2); font-size: 14px; }
 figcaption { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 8px 4px 0; font-size: 14px; }
 figcaption span { color: var(--text2); font-size: 13px; }
+figcaption .collide { flex-basis: 100%; font-style: normal; font-size: 13px; color: var(--text2); }
+figcaption .collide.some { color: var(--error); font-weight: 600; }
+figcaption .collide[hidden] { display: none; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--added); margin-right: 5px; }
 .swatch.ref { background: var(--ref); }
 .hint { color: var(--text2); font-size: 13px; margin: 10px 0 0; }
