@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "version": "brickicl-ranking-v1-af4a7cd9f42b",
+ "version": "brickicl-ranking-v1-193d02ae1d78",
  "title": {
   "zh": "乐高补全问卷",
   "en": "LEGO Completion Study"
@@ -20,89 +20,90 @@
   "B",
   "C",
   "D",
-  "E"
+  "E",
+  "F"
  ],
  "minutes": 12,
  "questions": [
   {
    "id": "Q01",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q02",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q03",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q04",
    "kind": "generation",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q05",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q06",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q07",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q08",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q09",
    "kind": "generation",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q10",
    "kind": "generation",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q11",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q12",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q13",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q14",
    "kind": "completion",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q15",
    "kind": "generation",
-   "n": 5
+   "n": 6
   },
   {
    "id": "Q16",
    "kind": "completion",
-   "n": 5
+   "n": 6
   }
  ]
 }
