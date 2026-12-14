@@ -1,0 +1,202 @@
+{
+ "width": 960,
+ "height": 720,
+ "versions": [
+  {
+   "id": "v1.7",
+   "commit": "7a3896a"
+  },
+  {
+   "id": "v1.8",
+   "commit": "8d804cd"
+  },
+  {
+   "id": "v2.0",
+   "commit": "ac4d712"
+  },
+  {
+   "id": "v3.2",
+   "commit": "d536ea0"
+  },
+  {
+   "id": "v3.3",
+   "commit": "6e7aa64"
+  }
+ ],
+ "scenes": {
+  "terrace": {
+   "views": [
+    {
+     "id": "left_0054",
+     "photo": "left_0054-photo.webp"
+    },
+    {
+     "id": "left_0107",
+     "photo": "left_0107-photo.webp"
+    },
+    {
+     "id": "left_0478",
+     "photo": "left_0478-photo.webp"
+    },
+    {
+     "id": "left_0620",
+     "photo": "left_0620-photo.webp"
+    }
+   ],
+   "runs": {
+    "v1.7": {
+     "steps": 3400,
+     "gaussians": 1200000,
+     "drawn": 6317,
+     "seconds": 668,
+     "photos": 1376,
+     "heldOut": 0,
+     "psnr": null,
+     "linedUp": null,
+     "transparent": 0.994,
+     "finished": false,
+     "of": 22552
+    },
+    "v1.8": {
+     "steps": 22584,
+     "gaussians": 253643,
+     "drawn": 93298,
+     "seconds": 1001,
+     "photos": 1380,
+     "heldOut": 174,
+     "psnr": 18.12,
+     "linedUp": 19.36,
+     "transparent": 0.626,
+     "finished": true,
+     "of": 22584
+    },
+    "v2.0": {
+     "steps": 22584,
+     "gaussians": 402131,
+     "drawn": 178170,
+     "seconds": 1047,
+     "photos": 1380,
+     "heldOut": 174,
+     "psnr": 19.13,
+     "linedUp": 21.09,
+     "transparent": 0.55,
+     "finished": true,
+     "of": 22584
+    },
+    "v3.2": {
+     "steps": 22584,
+     "gaussians": 495447,
+     "drawn": 219971,
+     "seconds": 1092,
+     "photos": 1380,
+     "heldOut": 174,
+     "psnr": 19.05,
+     "linedUp": 21.16,
+     "transparent": 0.549,
+     "finished": true,
+     "of": 22584
+    },
+    "v3.3": {
+     "steps": 22584,
+     "gaussians": 817830,
+     "drawn": 612703,
+     "seconds": 1409,
+     "photos": 1380,
+     "heldOut": 174,
+     "psnr": 19.14,
+     "linedUp": 21.6,
+     "transparent": 0.231,
+     "finished": true,
+     "of": 22584
+    }
+   }
+  },
+  "lobby": {
+   "views": [
+    {
+     "id": "left_0064",
+     "photo": "left_0064-photo.webp"
+    },
+    {
+     "id": "left_0112",
+     "photo": "left_0112-photo.webp"
+    },
+    {
+     "id": "left_0182",
+     "photo": "left_0182-photo.webp"
+    },
+    {
+     "id": "left_0207",
+     "photo": "left_0207-photo.webp"
+    }
+   ],
+   "runs": {
+    "v1.7": {
+     "steps": 4400,
+     "gaussians": 1200000,
+     "drawn": 5138,
+     "seconds": 1214,
+     "photos": 1294,
+     "heldOut": 0,
+     "psnr": null,
+     "linedUp": null,
+     "transparent": 0.995,
+     "finished": false,
+     "of": 23352
+    },
+    "v1.8": {
+     "steps": 23352,
+     "gaussians": 211274,
+     "drawn": 85264,
+     "seconds": 1072,
+     "photos": 1294,
+     "heldOut": 162,
+     "psnr": 23.27,
+     "linedUp": 25.46,
+     "transparent": 0.59,
+     "finished": true,
+     "of": 23352
+    },
+    "v2.0": {
+     "steps": 23352,
+     "gaussians": 209889,
+     "drawn": 83903,
+     "seconds": 1056,
+     "photos": 1294,
+     "heldOut": 162,
+     "psnr": 23.34,
+     "linedUp": 25.64,
+     "transparent": 0.594,
+     "finished": true,
+     "of": 23352
+    },
+    "v3.2": {
+     "steps": 23352,
+     "gaussians": 227458,
+     "drawn": 92427,
+     "seconds": 1103,
+     "photos": 1294,
+     "heldOut": 162,
+     "psnr": 23.3,
+     "linedUp": 25.85,
+     "transparent": 0.588,
+     "finished": true,
+     "of": 23352
+    },
+    "v3.3": {
+     "steps": 23352,
+     "gaussians": 578520,
+     "drawn": 427943,
+     "seconds": 1526,
+     "photos": 1294,
+     "heldOut": 162,
+     "psnr": 23.49,
+     "linedUp": 26.42,
+     "transparent": 0.239,
+     "finished": true,
+     "of": 23352
+    }
+   }
+  }
+ }
+}

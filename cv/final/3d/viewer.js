@@ -49,7 +49,7 @@ const directionKey = new Map([
   ["q", "down"], ["e", "up"]
 ]);
 
-export async function openViewer(canvas, modelUrl, signal, onError) {
+export async function openViewer(canvas, modelUrl, signal, onError, onMarks) {
   if (!window.WebGL2RenderingContext || !window.DecompressionStream) {
     throw new Error("This browser cannot open the model");
   }
@@ -97,6 +97,44 @@ export async function openViewer(canvas, modelUrl, signal, onError) {
     const roomUp = new Vector3(0, 1, 0);
     const minimum = new Vector3(...meta.bounds.map(bound => bound[0]));
     const maximum = new Vector3(...meta.bounds.map(bound => bound[1]));
+    // A scene may have marks: places in the room that the page hangs a note on. Each
+    // comes with how far one sees from it in every direction (a table by height and
+    // bearing, in steps of a few centimetres), which says what it can be seen from.
+    const marks = (Array.isArray(meta.marks) ? meta.marks : []).map(mark => ({
+      at: new Vector3(...mark.at),
+      reach: mark.reach ?? 9,
+      rows: mark.sight?.rows ?? 0,
+      step: mark.sight?.step ?? 0,
+      far: mark.sight ? Uint8Array.from(atob(mark.sight.far), letter => letter.charCodeAt(0)) : null
+    }));
+    const seen = new Vector3();
+
+    function inSight(mark) {
+      seen.copy(camera.position).sub(mark.at);
+      const away = seen.length();
+      if (away > mark.reach) return false;
+      if (!mark.far || away < .5) return true;
+      const row = Math.min(mark.rows - 1, Math.floor((.5 - Math.asin(seen.y / away) / Math.PI) * mark.rows));
+      const column = Math.floor((Math.atan2(seen.x, seen.z) / (2 * Math.PI) + .5) * 2 * mark.rows) % (2 * mark.rows);
+      const far = mark.far[row * 2 * mark.rows + column];
+      return far === 255 || away < far * mark.step + .4;
+    }
+
+    // Where each mark is in the picture just drawn, and whether it is to be seen in it.
+    function tellMarks() {
+      if (!onMarks || !marks.length) return;
+      onMarks(marks.map(mark => {
+        const clear = inSight(mark);
+        seen.copy(mark.at).applyMatrix4(camera.matrixWorldInverse);
+        const ahead = -seen.z;
+        seen.applyMatrix4(camera.projectionMatrix);
+        return {
+          x: (seen.x + 1) / 2,
+          y: (1 - seen.y) / 2,
+          shown: clear && ahead > .3 && Math.abs(seen.x) < 1 && Math.abs(seen.y) < 1
+        };
+      }));
+    }
 
     function requestFrame() {
       if (!disposed && visible && !raf) raf = requestAnimationFrame(render);
@@ -126,6 +164,7 @@ export async function openViewer(canvas, modelUrl, signal, onError) {
       try {
         if (keys.size) walk(new Set(keys.values()), elapsed * 2);
         renderer.render(scene, camera);
+        tellMarks();
         if (keys.size) requestFrame();
       } catch (error) {
         dispose();
@@ -190,6 +229,7 @@ export async function openViewer(canvas, modelUrl, signal, onError) {
     await spark.update({ scene, camera });
     if (disposed) throw new DOMException("Loading cancelled", "AbortError");
     renderer.render(scene, camera);
+    tellMarks();
     spark.autoUpdate = true;
 
     resize = new ResizeObserver(resizeView);
@@ -254,7 +294,8 @@ export async function openViewer(canvas, modelUrl, signal, onError) {
       move(direction) { walk([direction], direction === "up" || direction === "down" ? .28 : .45); requestFrame(); },
       zoom,
       reset,
-      dispose
+      dispose,
+      marks: marks.length
     };
   } catch (error) {
     dispose();
